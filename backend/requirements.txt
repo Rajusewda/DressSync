@@ -21,3 +21,4 @@ PyJWT
 google-genai
 razorpay
 sentence-transformers
+psycopg[binary]>=3.2,<4
