@@ -6,6 +6,8 @@ from email.message import EmailMessage
 from html import escape
 from urllib.parse import quote
 
+import certifi
+
 logger = logging.getLogger(__name__)
 
 BRAND_NAME = "DressSync"
@@ -76,7 +78,7 @@ def send_email(recipient: str, subject: str, body: str, html: str | None = None)
         message.add_alternative(html, subtype="html")
 
     try:
-        context = ssl.create_default_context()
+        context = ssl.create_default_context(cafile=certifi.where())
         if port == 465:
             with smtplib.SMTP_SSL(host, port, timeout=10, context=context) as server:
                 server.login(username, password)
